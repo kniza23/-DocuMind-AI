@@ -1,406 +1,383 @@
-\# DocuMind AI 📚
+<div align="center">
 
+# 📚 DocuMind AI
 
+### Intelligent PDF Document Assistant Powered by Retrieval-Augmented Generation
 
-\### Intelligent PDF Document Assistant powered by RAG
+An AI-powered application that transforms PDF documents into an interactive knowledge base.
 
+Ask questions, explore document content, generate summaries, and create quizzes using a local Large Language Model.
 
+**Built with FastAPI · Next.js · FAISS · Hugging Face · Ollama**
 
-DocuMind AI is an intelligent document assistant that allows users to upload PDF files, ask questions about their content, obtain contextual answers with source references, and automatically generate multiple-choice quizzes.
+</div>
 
+---
 
+## 📌 Overview
 
-The application uses a local RAG (Retrieval-Augmented Generation) architecture to retrieve relevant information from documents and generate answers using a locally running language model.
+DocuMind AI is an intelligent document assistant based on **Retrieval-Augmented Generation (RAG)**.
 
+The application allows users to upload multiple PDF documents, interact with their content through natural language questions, and receive contextual answers supported by relevant document sources.
 
+It combines semantic search, vector embeddings, and a locally running Large Language Model to provide a document-based question-answering experience.
 
-\## ✨ Features
+In addition to conversational document search, DocuMind AI includes automatic document summarization and multiple-choice quiz generation.
 
+## 🖥️ Application Preview
 
+### Main Dashboard
 
-\- \*\*Multi-PDF Upload:\*\* Import and manage multiple PDF documents.
+<!-- Replace with your actual screenshot -->
 
-\- \*\*Semantic Search:\*\* Retrieve relevant document passages using embeddings and FAISS.
+![DocuMind AI Dashboard](docs/screenshots/01-dashboard.png)
 
-\- \*\*AI-Powered Questions \& Answers:\*\* Ask questions and receive contextual answers grounded in document content.
+### Document Management
 
-\- \*\*Source References:\*\* Identify the documents used to generate answers.
+Upload, rename, delete, and select PDF documents.
 
-\- \*\*Document Management:\*\* Rename and delete uploaded documents.
+![Document Management](docs/screenshots/02-document-management.png)
 
-\- \*\*Document Summarization:\*\* Generate summaries from document content.
+### AI Document Chat
 
-\- \*\*Automatic Quiz Generation:\*\* Create multiple-choice questions (QCM) from selected documents.
+Ask questions about your documents and receive contextual answers with source references.
 
-\- \*\*Quiz Correction:\*\* Get scores, correct answers, and explanations.
+![RAG Chat](docs/screenshots/03-rag-chat.png)
 
-\- \*\*Local AI Processing:\*\* Run the language model locally using Ollama.
+### Automatic Quiz Generation
 
+Generate multiple-choice questions from selected PDF documents.
 
+![Quiz Generation](docs/screenshots/04-quiz-generation.png)
 
-\## 🏗️ Architecture
+### Quiz Correction
 
+Review your answers, scores, correct options, and explanations.
 
+![Quiz Correction](docs/screenshots/05-quiz-correction.png)
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 📄 Multi-PDF Upload | Import and manage multiple PDF documents. |
+| 🔍 Semantic Search | Retrieve relevant passages using vector embeddings and FAISS. |
+| 💬 AI Document Chat | Ask natural language questions about document content. |
+| 📚 Source References | Display document sources associated with generated answers. |
+| 📝 Document Summarization | Generate summaries from document content. |
+| 🧠 Quiz Generation | Automatically generate multiple-choice questions. |
+| ✅ Quiz Correction | Display scores, correct answers, and explanations. |
+| 📂 Document Management | Rename and delete uploaded documents. |
+| 🤖 Local LLM | Generate responses using Ollama without requiring a paid LLM API. |
+
+---
+
+## 🏗️ System Architecture
+
+DocuMind AI follows a Retrieval-Augmented Generation architecture.
+
+### RAG Pipeline
 
 ```text
-
-PDF Documents
-
-&#x20;    |
-
-&#x20;    v
-
-PDF Text Extraction
-
-&#x20;    |
-
-&#x20;    v
-
-Text Chunking
-
-&#x20;    |
-
-&#x20;    v
-
-Embedding Generation
-
-&#x20;    |
-
-&#x20;    v
-
-FAISS Vector Database
-
-&#x20;    |
-
-&#x20;    v
-
-Semantic Retrieval
-
-&#x20;    |
-
-&#x20;    v
-
-Relevant Context
-
-&#x20;    |
-
-&#x20;    v
-
-Local LLM (Ollama)
-
-&#x20;    |
-
-&#x20;    v
-
-Generated Answer + Sources
-
+             PDF Documents
+                   |
+                   v
+           PDF Text Extraction
+                   |
+                   v
+              Text Chunking
+                   |
+                   v
+          Embedding Generation
+          (Hugging Face Model)
+                   |
+                   v
+            FAISS Vector Store
+                   |
+                   v
+             User Question
+                   |
+                   v
+           Semantic Retrieval
+                   |
+                   v
+          Relevant Document Chunks
+                   |
+                   v
+             Context Building
+                   |
+                   v
+           Local LLM (Ollama)
+                   |
+                   v
+          Generated Answer
+                   |
+                   v
+          Answer + References
 ```
 
+### Architecture Components
 
+**1. Document Ingestion**
 
-\## 🛠️ Tech Stack
+PDF files are uploaded and processed to extract their textual content.
 
+**2. Text Chunking**
 
+Extracted text is divided into smaller chunks to facilitate semantic retrieval.
 
-\### Backend
+**3. Embedding Generation**
 
-\- Python
+Text chunks are converted into numerical vector representations using a Hugging Face sentence-transformer model.
 
-\- FastAPI
+**4. Vector Storage**
 
-\- FAISS
+Embeddings are stored and indexed using FAISS for efficient similarity search.
 
-\- Sentence Transformers
+**5. Semantic Retrieval**
 
-\- Hugging Face
+When a user asks a question, the system retrieves the most relevant document chunks.
 
-\- PyPDF
+**6. Answer Generation**
 
-\- Ollama
+The retrieved context is passed to a locally running LLM through Ollama to generate a contextual response.
 
+**7. Source References**
 
+Relevant document information is used to provide source references alongside generated answers.
 
-\### Frontend
+---
 
-\- Next.js
+## 🛠️ Technology Stack
 
-\- React
+### Backend
 
-\- TypeScript
+- Python
+- FastAPI
+- Uvicorn
+- PyPDF
 
-\- CSS
+### Frontend
 
+- Next.js
+- React
+- TypeScript
+- CSS
 
+### Artificial Intelligence & RAG
 
-\### AI \& Retrieval
+- Retrieval-Augmented Generation (RAG)
+- Hugging Face
+- Sentence Transformers
+- FAISS
+- Ollama
+- Qwen 2.5
 
-\- Retrieval-Augmented Generation (RAG)
+### Development Tools
 
-\- Semantic Search
+- Git
+- GitHub
+- Visual Studio Code
 
-\- Vector Embeddings
+---
 
-\- Local Large Language Models
-
-
-
-\## 📁 Project Structure
-
-
+## 📁 Project Structure
 
 ```text
-
 DocuMind-AI/
-
 │
-
 ├── backend/
-
 │   └── app/
-
 │       ├── main.py
-
 │       └── services/
-
-│           ├── pdf\_loader.py
-
+│           ├── pdf_loader.py
 │           ├── chunker.py
-
-│           ├── vector\_store.py
-
+│           ├── vector_store.py
 │           ├── retriever.py
-
-│           ├── llm\_service.py
-
-│           ├── rag\_pipeline.py
-
-│           └── quiz\_generator.py
-
+│           ├── llm_service.py
+│           ├── rag_pipeline.py
+│           └── quiz_generator.py
 │
-
 ├── frontend/
-
 │   ├── app/
-
+│   │   ├── page.tsx
+│   │   ├── layout.tsx
+│   │   └── globals.css
 │   ├── public/
-
 │   └── package.json
-
 │
-
 ├── data/
-
 │   └── documents/
-
 │
-
 ├── vectorstore/
-
 │
-
-├── tests/
-
+├── docs/
+│   └── screenshots/
 │
-
+├── test_chunker.py
+├── test_llm.py
+├── test_loader.py
+├── test_rag.py
+├── test_retriever.py
+├── test_vector_store.py
+│
 ├── requirements.txt
-
+├── .gitignore
 └── README.md
-
 ```
 
+---
 
+## ⚙️ Installation and Setup
 
-\## ⚙️ Installation and Setup
+### Prerequisites
 
+Make sure you have installed:
 
+- Python 3.12
+- Node.js and npm
+- Ollama
+- Git
 
-\### 1. Clone the repository
-
-
+### 1. Clone the Repository
 
 ```bash
+git clone https://github.com/kniza23/-DocuMind-AI.git
 
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-cd DocuMind-AI
-
+cd -DocuMind-AI
 ```
 
+### 2. Backend Installation
 
-
-\### 2. Backend setup
-
-
-
-Create and activate a Python virtual environment:
-
-
+Create a Python virtual environment:
 
 ```bash
-
 python -m venv .venv
-
 ```
 
-
-
-Windows:
-
-
+Activate it on Windows:
 
 ```bash
-
-.venv\\Scripts\\activate
-
+.venv\Scripts\activate
 ```
 
-
-
-Install dependencies:
-
-
+Install Python dependencies:
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
-
-
-\### 3. Install and run Ollama
-
-
+### 3. Configure Ollama
 
 Install Ollama and download the language model:
 
-
-
 ```bash
-
 ollama pull qwen2.5:1.5b
-
 ```
-
-
 
 Make sure Ollama is running locally.
 
-
-
-\### 4. Start the backend
-
-
+### 4. Start the Backend
 
 From the project root:
 
-
-
 ```bash
-
 uvicorn backend.app.main:app --reload
-
 ```
 
-
-
-Backend API:
-
-
+Backend:
 
 http://localhost:8000
 
-
-
-API documentation:
-
-
+Interactive API documentation:
 
 http://localhost:8000/docs
 
-
-
-\### 5. Start the frontend
-
-
+### 5. Start the Frontend
 
 Open another terminal:
 
-
-
 ```bash
-
 cd frontend
-
 npm install
-
 npm run dev
-
 ```
-
-
 
 Frontend:
 
-
-
 http://localhost:3000
 
+---
 
+## 🔌 Backend API
 
-\## 🧪 Tests
+The FastAPI backend exposes endpoints for document management, RAG interactions, and quiz operations.
 
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | API home |
+| GET | `/documents` | Retrieve available documents |
+| POST | `/upload` | Upload PDF documents |
+| PATCH | `/documents/rename` | Rename a document |
+| DELETE | `/documents/{filename}` | Delete a document |
+| POST | `/ask` | Ask questions about documents |
+| POST | `/quiz/generate` | Generate a quiz |
+| POST | `/quiz/correct` | Correct quiz answers |
 
+Interactive API documentation is available through Swagger UI at `/docs`.
 
-The project includes Python test scripts for the main RAG components, including:
+---
 
+## 🧪 Testing
 
+The project includes test scripts covering the main components:
 
-\- Text chunking
+- PDF text extraction
+- Text chunking
+- Vector store creation
+- Semantic retrieval
+- LLM integration
+- RAG pipeline
 
-\- PDF loading
+---
 
-\- Vector storage
+## 🔒 Privacy and Local Processing
 
-\- Semantic retrieval
+DocuMind AI is designed to work with locally stored documents and a locally running language model.
 
-\- LLM integration
+- PDF documents are not included in the public repository.
+- Generated vector indexes are excluded from Git.
+- Environment files and local Python environments are excluded.
+- Ollama provides local LLM inference.
 
-\- RAG pipeline
+---
 
+## 🚀 Future Improvements
 
+- Improve retrieval quality and relevance.
+- Add more advanced document analysis capabilities.
+- Improve conversational memory.
+- Add evaluation metrics for RAG performance.
+- Expand support for additional document formats.
 
-\## 🔒 Privacy
+---
 
+## 👩‍💻 Author
 
-
-Documents, generated vector indexes, local environment files, and Python virtual environments are excluded from the Git repository.
-
-
-
-The application is designed to use a locally running language model through Ollama.
-
-
-
-\## 👩‍💻 Author
-
-
-
-\*\*Kenza Bousbaa\*\*
-
-
+**Kenza Bousbaa**
 
 Master's Student in Advanced Machine Learning and Multimedia Intelligence.
 
+- GitHub: [@kniza23](https://github.com/kniza23)
 
+---
 
-GitHub: \[kniza23](https://github.com/kniza23)
+<div align="center">
 
+**DocuMind AI**
 
+*Turning documents into interactive knowledge with RAG.*
 
-\---
-
-
-
-\*DocuMind AI — Making document understanding smarter with RAG.\*
-
+</div>
